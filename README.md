@@ -890,5 +890,5 @@ checklist = [
 Este sistema representa uma implementação robusta e production-ready de reconhecimento de emoções faciais, balanceando precisão técnica com requisitos de privacidade e compliance. A arquitetura modular permite extensibilidade futura, enquanto os controles de qualidade garantem confiabilidade em ambientes críticos.
 
 **Licença**: MIT License  
-**Autor**: Sistema desenvolvido para demonstração de expertise técnica  
-**Contato**: Documentação técnica disponível no repositório  
+**Autor**: Jesse Fernandes  
+**Contato**: jesseff20@gmail.com  
