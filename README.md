@@ -37,31 +37,55 @@ Este sistema implementa uma solução completa de **Facial Emotion Recognition (
 
 1. **Clone o repositório**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/jesseff20/facialSentimentDetection.git
    cd facialSentimentDetection
    ```
 
-2. **Crie um ambiente virtual** (recomendado):
+2. **Execute o setup automatizado**:
    ```bash
-   # Windows
-   python -m venv .venv
-   .venv\Scripts\activate
+   python setup.py
+   ```
    
-   # Linux/macOS
-   python -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. **Instale as dependências**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+   O setup irá:
+   - ✅ Verificar a versão do Python (3.8+ necessário)
+   - ✅ Criar ambiente virtual `.venv`
+   - ✅ Instalar todas as dependências
+   - ✅ Criar diretórios necessários
+   - ✅ Testar a instalação
 
 ### Como Usar
 
-**Execute o aplicativo interativo**:
+**IMPORTANTE**: Sempre ative o ambiente virtual antes de usar:
+
+#### Opção 1 - Script Automático (Recomendado):
 ```bash
+# Windows
+.\run_app.bat
+
+# Linux/macOS  
+./run_app.sh
+```
+
+#### Opção 2 - Manual:
+```bash
+# 1. Ative o ambiente virtual
+# Windows
+.venv\Scripts\activate
+
+# Linux/macOS
+source .venv/bin/activate
+
+# 2. Execute o aplicativo
 python src/app.py
+```
+
+#### Opção 3 - Execução Direta:
+```bash
+# Windows
+.venv\Scripts\python.exe src/app.py
+
+# Linux/macOS
+.venv/bin/python src/app.py
 ```
 
 O sistema abrirá um menu interativo no terminal com as seguintes opções:
@@ -92,16 +116,81 @@ OPÇÕES DISPONÍVEIS:
 ### Exemplo de Uso Completo
 
 ```bash
-# 1. Ativar ambiente virtual
-.venv\Scripts\activate
+# Método 1: Automático (mais fácil)
+.\run_app.bat                    # Ativa ambiente e executa automaticamente
 
-# 2. Executar aplicativo
-python src/app.py
+# Método 2: Manual
+.venv\Scripts\activate           # 1. Ativar ambiente virtual
+python src/app.py                # 2. Executar aplicativo
 
 # 3. Escolher opção no menu (ex: 1 para analisar imagem)
-# 4. Selecionar arquivo da lista apresentada
+# 4. Selecionar arquivo da lista apresentada  
 # 5. Visualizar resultados
 ```
+
+### Solução de Problemas Comuns
+
+#### ❌ Erro: `ModuleNotFoundError: No module named 'cv2'`
+**Causa**: Você está executando fora do ambiente virtual.
+
+**Solução**:
+```bash
+# Use um destes métodos:
+.\run_app.bat                    # Script automático
+# OU
+.venv\Scripts\activate           # Ativar manualmente
+python src/app.py                # Depois executar
+```
+
+#### ❌ Ambiente virtual não funciona
+**Solução**: Execute o setup novamente:
+```bash
+python setup.py                 # Reconfigura tudo automaticamente
+```
+
+#### ✅ Como saber se está no ambiente virtual correto:
+- **Correto**: `(.venv) PS C:\projetos\facialSentimentDetection>`
+- **Incorreto**: `PS C:\projetos\facialSentimentDetection>`
+
+### Scripts e Arquivos do Projeto
+
+```
+facialSentimentDetection/
+├── 📁 src/
+│   └── app.py              # Aplicativo principal com menu interativo
+├── 📁 data/
+│   ├── input_images/       # Coloque suas imagens aqui
+│   └── input_videos/       # Coloque seus vídeos aqui  
+├── 📁 outputs/             # Resultados processados são salvos aqui
+├── 📁 scripts/             # Scripts de execução legados (.sh/.bat)
+├── setup.py                # Configuração automática do projeto
+├── run_app.bat            # ⭐ Script automático Windows
+├── run_app.sh             # ⭐ Script automático Linux/macOS
+├── requirements.txt        # Lista de dependências Python
+└── README.md              # Esta documentação
+```
+
+#### Scripts de Execução:
+
+- **`setup.py`**: Configuração inicial do projeto
+  ```bash
+  python setup.py           # Configura ambiente virtual e dependências
+  ```
+
+- **`run_app.bat`** (Windows): Execução automática
+  ```bash
+  .\run_app.bat             # Ativa venv + executa app automaticamente
+  ```
+
+- **`run_app.sh`** (Linux/macOS): Execução automática  
+  ```bash
+  ./run_app.sh              # Ativa venv + executa app automaticamente
+  ```
+
+- **`src/app.py`**: Aplicativo principal
+  ```bash
+  python src/app.py         # ⚠️ Requer ambiente virtual ativo
+  ```
 
 ### Algoritmos de Detecção Facial
 
