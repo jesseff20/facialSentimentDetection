@@ -24,7 +24,7 @@ Este sistema implementa uma solução completa de **Facial Emotion Recognition (
     └── matplotlib>=3.5.0    # Visualização de dados
 ```
 
-## 🚀 Instalação e Uso Rápido
+## Instalação e Uso Rápido
 
 ### Pré-requisitos
 
